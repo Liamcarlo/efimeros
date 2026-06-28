@@ -1,0 +1,166 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #F5F1EA;
+    color: #2C2C2C;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    letter-spacing: 8px;
+}
+
+.subtitulo {
+    font-size: 2rem;
+    margin-bottom: 15px;
+}
+
+.frase {
+    font-style: italic;
+    margin-bottom: 40px;
+}
+
+.slider {
+    width: 70%;
+    max-width: 900px;
+    margin-bottom: 40px;
+}
+
+.slider img {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, .15);
+}
+
+.btn-menu {
+    background: #B08D57;
+    color: white;
+    padding: 18px 45px;
+    border-radius: 50px;
+    text-decoration: none;
+    transition: .3s;
+}
+
+.btn-menu:hover {
+    transform: translateY(-5px);
+}
+
+header {
+    text-align: center;
+    padding: 60px;
+}
+
+header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+}
+
+.categorias {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    width: 90%;
+    margin: auto;
+}
+
+.categoria {
+    background: white;
+    padding: 40px;
+    text-align: center;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, .08);
+}
+
+.categoria:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, .15);
+}
+
+.menu-completo {
+    width: 80%;
+    margin: 80px auto;
+    scroll-margin-top: 120px;
+}
+
+.menu-completo h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+/* ==========================================================================
+   CAMBIOS Y AGREGADOS PARA LAS IMÁGENES DESPLEGABLES
+   ========================================================================== */
+
+/* Cambiamos a flex-direction: column para que la imagen se acomode debajo del texto */
+.item {
+    display: flex;
+    flex-direction: column; 
+    margin-bottom: 10px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden; /* Corta las esquinas de la imagen según el border-radius del contenedor */
+    transition: background 0.3s ease;
+}
+
+.item:hover {
+    background: #efe7d7;
+}
+
+/* El estilo de justificación de espacios (Nombre izquierda, Precio derecha) se lo pasamos a .item-info */
+.item-info {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px;
+    width: 100%;
+    font-weight: 500;
+    user-select: none; /* Previene que el texto se seleccione azul al hacer doble clic rápido */
+}
+
+/* Estado base oculto para las imágenes de los platillos */
+.item-img {
+    display: none; 
+    width: 100%;
+    max-height: 350px;     /* Altura máxima ideal para que no tome toda la pantalla */
+    object-fit: cover;     /* Recorta y adapta la foto sin deformarla */
+    border-bottom: 4px solid #B08D57; /* Un detalle elegante dorado abajo de la foto */
+}
+
+/* Clase que inyecta JavaScript al hacer clic */
+.item-img.mostrar {
+    display: block;
+}
+/* Estado base oculto para todas las imágenes de los platillos */
+.item-img {
+    display: none;
+    width: 250px;            /* Reducimos el ancho a un tamaño más discreto */
+    height: 250px;           /* Hacemos la imagen cuadrada */
+    object-fit: cover;       /* Recorta y adapta la foto para que no se deforme */
+    border-radius: 50px;     /* Opcional: Le da esquinas ligeramente redondeadas (puedes usar 50% si la quieres circular) */
+    margin: 0 auto 20px auto; /* El '0 auto' es el truco clave que la centra horizontalmente */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1); /* Una sombra suave para que resalte del fondo */
+}
+
+/* Clase activa que se inyecta con JavaScript para hacer visible la foto */
+.item-img.mostrar {
+    display: block;          /* Al activarse se muestra y respeta los márgenes de centrado */
+}
